@@ -1,0 +1,205 @@
+/* RMS Login Designer - Login styles */
+
+/* Background */
+body.login{
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 18% 20%, rgba(160,120,255,.35), transparent 60%),
+    radial-gradient(900px 500px at 82% 25%, rgba(0,220,255,.25), transparent 55%),
+    radial-gradient(900px 650px at 50% 90%, rgba(255,120,200,.18), transparent 60%),
+    var(--bg) center/cover no-repeat fixed;
+}
+
+/* Optional blob overlay */
+body.login:before{
+  content:'';
+  position: fixed;
+  inset: 0;
+  background: var(--blob) center/cover no-repeat;
+  opacity: var(--blob-opacity);
+  pointer-events: none;
+}
+
+/* Shift down (desktop) */
+body.login #login{
+  width: var(--card-w);
+  padding: 34px 28px 18px;
+  transform: translateY(var(--login-shift));
+}
+
+/* RESPONSIVE: reduce shift on smaller heights */
+@media (max-height: 820px){
+  body.login #login{ transform: translateY(min(var(--login-shift), 6vh)); }
+}
+@media (max-height: 720px){
+  body.login #login{ transform: translateY(min(var(--login-shift), 3vh)); }
+}
+@media (max-height: 640px){
+  body.login #login{ transform: translateY(0vh); }
+}
+
+@media (max-width:560px){
+  body.login #login{
+    width: calc(100% - 28px);
+    padding: 22px 14px 12px;
+  }
+}
+
+/* Logo (250x250 default), clamp on small screens */
+body.login h1 a{
+  background-image: var(--logo);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin: 0 auto 14px;
+}
+
+@media (max-width:560px){
+  body.login h1 a{
+    width: min(var(--logo-size), 170px);
+    height: min(var(--logo-size), 170px);
+    margin-bottom: 10px;
+  }
+}
+
+/* Glass card */
+body.login #loginform,
+body.login #lostpasswordform,
+body.login #registerform{
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 70px rgba(0,0,0,.18);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  padding: 20px;
+}
+
+/* Labels */
+body.login label{
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Inputs */
+body.login input[type=text],
+body.login input[type=password]{
+  background: var(--input-bg);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 12px 12px;
+}
+
+body.login input[type=text]::placeholder,
+body.login input[type=password]::placeholder{
+  color: rgba(255,255,255,.65);
+}
+
+body.login input[type=text]:focus,
+body.login input[type=password]:focus{
+  border-color: rgba(255,255,255,.40);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.12);
+  outline: none;
+}
+
+/* Password toggle */
+body.login .button.wp-hide-pw{
+  color: rgba(255,255,255,.85);
+}
+body.login .button.wp-hide-pw:hover{
+  color: rgba(255,255,255,1);
+}
+
+/* Primary button */
+body.login .button-primary{
+  width: 100%;
+  border-radius: 14px;
+  padding: 12px 12px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(135deg, var(--btn1), var(--btn2));
+  box-shadow: 0 12px 35px rgba(0,0,0,.14);
+  color: var(--text);
+  text-shadow: none;
+}
+body.login .button-primary:hover{
+  filter: brightness(1.08);
+}
+
+/* Links */
+body.login #nav,
+body.login #backtoblog{
+  text-align: center;
+}
+
+body.login #nav a,
+body.login #backtoblog a{
+  color: var(--link);
+}
+body.login #nav a:hover,
+body.login #backtoblog a:hover{
+  color: var(--link-hover);
+}
+
+/* Messages */
+body.login .message,
+body.login #login_error,
+body.login .success{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(0,0,0,.22);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Language switcher */
+body.login .language-switcher{
+  margin-top: 14px;
+}
+body.login .language-switcher select,
+body.login .language-switcher .button{
+  border-radius: 10px;
+}
+
+/* Hide language switcher if enabled */
+body.login.rms-hide-lang .language-switcher{
+  display: none !important;
+}
+
+/* Privacy policy link spacing + mobile hiding */
+body.login .privacy-policy-page-link{
+  text-align: center;
+  margin-top: 12px;
+}
+@media (max-width:768px), (max-height:720px){
+  body.login.rms-hide-privacy-mobile .privacy-policy-page-link{
+    display:none !important;
+  }
+}
+
+/* Custom footer (white text) */
+.rms-login-footer{
+  max-width: 100%;
+  padding: 18px 10px 28px;
+  text-align: center;
+}
+
+.rms-login-footer-inner{
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--footer-text);
+  font-size: 13px;
+}
+
+.rms-login-footer-made a{
+  color: rgba(255,255,255,.92);
+  text-decoration: underline;
+}
+.rms-login-footer-made a:hover{
+  color: rgba(255,255,255,1);
+}
